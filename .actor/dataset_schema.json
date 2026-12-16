@@ -1,0 +1,66 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "item_type": { "type": "string", "title": "Item Type" },
+      "mode": { "type": "string", "title": "Mode" },
+      "id": { "type": ["string", "null"], "title": "ID" },
+      "url": { "type": ["string", "null"], "title": "URL" },
+      "text": { "type": ["string", "null"], "title": "Text" },
+      "created_at": { "type": ["string", "null"], "title": "Created At" },
+      "lang": { "type": ["string", "null"], "title": "Language" },
+      "author_user_name": { "type": ["string", "null"], "title": "Author Handle" },
+      "author_name": { "type": ["string", "null"], "title": "Author Name" },
+      "like_count": { "type": ["integer", "null"], "title": "Likes" },
+      "reply_count": { "type": ["integer", "null"], "title": "Replies" },
+      "retweet_count": { "type": ["integer", "null"], "title": "Retweets" },
+      "quote_count": { "type": ["integer", "null"], "title": "Quotes" },
+      "view_count": { "type": ["integer", "null"], "title": "Views" },
+      "user_name": { "type": ["string", "null"], "title": "User Handle" },
+      "name": { "type": ["string", "null"], "title": "Display Name" },
+      "description": { "type": ["string", "null"], "title": "Bio" },
+      "followers": { "type": ["integer", "null"], "title": "Followers" },
+      "following": { "type": ["integer", "null"], "title": "Following" },
+      "statuses_count": { "type": ["integer", "null"], "title": "Posts" },
+      "is_blue_verified": { "type": ["boolean", "null"], "title": "Blue Verified" },
+      "raw": { "type": "object", "title": "Raw Payload" }
+    },
+    "required": ["item_type", "mode", "raw"]
+  },
+  "views": {
+    "overview": {
+      "title": "X Data Overview",
+      "transformation": {
+        "fields": [
+          "item_type",
+          "mode",
+          "id",
+          "author_user_name",
+          "user_name",
+          "text",
+          "like_count",
+          "followers",
+          "created_at",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "item_type": { "label": "Type" },
+          "mode": { "label": "Mode" },
+          "id": { "label": "ID" },
+          "author_user_name": { "label": "Author" },
+          "user_name": { "label": "User" },
+          "text": { "label": "Text" },
+          "like_count": { "label": "Likes", "format": "number" },
+          "followers": { "label": "Followers", "format": "number" },
+          "created_at": { "label": "Created At" },
+          "url": { "label": "URL" }
+        }
+      }
+    }
+  }
+}

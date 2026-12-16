@@ -1,0 +1,126 @@
+{
+  "title": "XFeedAPI X (Twitter) Data Scraper Input",
+  "description": "Fetch public X tweets, search results, replies, user profiles, and followers using synchronous API routing without browser scraping.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Operation Mode",
+      "type": "string",
+      "description": "Select the X data extraction mode to run.",
+      "enum": [
+        "search_tweets",
+        "user_tweets",
+        "tweet_replies",
+        "tweets_by_ids",
+        "user_profiles",
+        "user_followers",
+        "user_followings"
+      ],
+      "enumTitles": [
+        "Search Tweets (Advanced Query)",
+        "User Timeline Tweets",
+        "Tweet Direct Replies",
+        "Batch Tweets by IDs",
+        "User Profiles (Handles or IDs)",
+        "User Followers",
+        "User Followings"
+      ],
+      "default": "search_tweets",
+      "editor": "select"
+    },
+    "query": {
+      "title": "Search Query",
+      "type": "string",
+      "description": "X advanced search query string (used when mode is search_tweets, e.g. from:openai lang:en).",
+      "editor": "textfield",
+      "prefill": "from:openai lang:en"
+    },
+    "queryType": {
+      "title": "Search / Reply Sort Order",
+      "type": "string",
+      "description": "Ranking order for search_tweets (Latest or Top) or tweet_replies (Recency, Relevance, Latest, Likes).",
+      "enum": [
+        "Latest",
+        "Top",
+        "Recency",
+        "Relevance",
+        "Likes"
+      ],
+      "default": "Latest",
+      "editor": "select"
+    },
+    "userNames": {
+      "title": "User Handles",
+      "type": "array",
+      "description": "X handles without @ (used for user_profiles; first handle is used for user_tweets, user_followers, and user_followings).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": [
+        "elonmusk"
+      ]
+    },
+    "userIds": {
+      "title": "Numeric User IDs",
+      "type": "array",
+      "description": "Optional numeric X user IDs (batched up to 100 per request in user_profiles; first ID is used as fallback for user_tweets, user_followers, and user_followings).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tweetIds": {
+      "title": "Tweet IDs",
+      "type": "array",
+      "description": "Numeric tweet IDs (batched up to 50 per request in tweets_by_ids; first ID is used for tweet_replies).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "includeReplies": {
+      "title": "Include Replies",
+      "type": "boolean",
+      "description": "Set true to include replies in user_tweets.",
+      "default": false
+    },
+    "sinceTime": {
+      "title": "Since Unix Timestamp (Optional)",
+      "type": "integer",
+      "description": "Inclusive lower bound Unix timestamp in seconds for tweet queries.",
+      "minimum": 0
+    },
+    "untilTime": {
+      "title": "Until Unix Timestamp (Optional)",
+      "type": "integer",
+      "description": "Inclusive upper bound Unix timestamp in seconds for tweet queries.",
+      "minimum": 0
+    },
+    "maxItems": {
+      "title": "Max Items",
+      "type": "integer",
+      "description": "Maximum number of tweets, profiles, or followers to collect per run (1 to 10,000).",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "fresh": {
+      "title": "Bypass Gateway Cache",
+      "type": "boolean",
+      "description": "Set true to bypass the short-lived gateway cache for a live upstream pull.",
+      "default": false
+    },
+    "xfeedapiApiKey": {
+      "title": "XFeedAPI Key (Optional BYOK)",
+      "type": "string",
+      "description": "Optional XFeedAPI key (xf_...). When omitted, the Actor uses the XFEEDAPI_API_KEY environment secret configured on the Actor.",
+      "editor": "textfield",
+      "isSecret": true
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

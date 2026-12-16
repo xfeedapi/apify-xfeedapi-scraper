@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "xfeedapi-scraper",
+  "title": "X (Twitter) Data Scraper & Feed API — Tweets, Profiles & Followers",
+  "description": "Fast, no-browser X (Twitter) data scraper for tweets, search, replies, user profiles, and followers. Synchronous JSON/CSV export with Pay-Per-Event pricing from $0.15/1K followers and $0.30/1K tweets or profiles.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

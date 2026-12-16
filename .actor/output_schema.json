@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "XFeedAPI X (Twitter) Data Output",
+  "description": "Structured tweets, user profiles, and follower records in JSON and CSV formats.",
+  "type": "object",
+  "properties": {
+    "resultsJson": {
+      "type": "string",
+      "title": "Results (JSON)",
+      "description": "Full dataset items in JSON format.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json&clean=true"
+    },
+    "resultsCsv": {
+      "type": "string",
+      "title": "Results (CSV)",
+      "description": "Spreadsheet-ready dataset export in CSV format.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=csv&clean=true"
+    }
+  }
+}

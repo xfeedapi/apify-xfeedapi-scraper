@@ -1,0 +1,17 @@
+{
+  "tweet-scraped": {
+    "eventTitle": "Tweet scraped",
+    "eventDescription": "Charged once per non-error tweet returned in search_tweets, user_tweets, tweet_replies, or tweets_by_ids. Empty responses and errors are never charged.",
+    "eventPriceUsd": 0.0003
+  },
+  "profile-scraped": {
+    "eventTitle": "Profile scraped",
+    "eventDescription": "Charged once per non-error user profile returned in user_profiles. Empty responses and errors are never charged.",
+    "eventPriceUsd": 0.0003
+  },
+  "follower-scraped": {
+    "eventTitle": "Follower scraped",
+    "eventDescription": "Charged once per non-error follower or following user returned in user_followers or user_followings. Empty responses and errors are never charged.",
+    "eventPriceUsd": 0.00015
+  }
+}
