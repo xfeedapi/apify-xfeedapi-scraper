@@ -21,5 +21,15 @@
     "node": ">=20.0.0"
   },
   "license": "MIT",
-  "private": true
+  "private": true,
+  "keywords": [
+    "apify-actor",
+    "xfeedapi",
+    "twitter-api",
+    "x-api",
+    "twitterapi-io-alternative",
+    "twitterapi-io-migration",
+    "twitter-scraper",
+    "social-data"
+  ]
 }

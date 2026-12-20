@@ -1,5 +1,7 @@
 # X (Twitter) Data Scraper & Feed API — Tweets, Profiles & Followers
 
+> **Migrating from `twitterapi.io` (HTTP 410 `service_discontinued`, Dec 19, 2026)?** This Pay-Per-Event Apify Actor runs on XFeedAPI's public read-only X data gateway (`$0.30/1K` tweets or profiles, `$0.15/1K` followers, zero cookie setup). For direct 1-line synchronous REST migration across 37 compatible `/twitter/*` routes (`$0.080/1K` timeline tweets, `$0.060/1K` batch IDs, `$0.010/1K` batch profiles & followers) or the interactive URL/cURL Migration Checker, visit [xfeedapi.com/docs/twitterapi-io-migration](https://xfeedapi.com/docs/twitterapi-io-migration). Scope: public read-only X data only (use Official X API v2 for posting, DMs, or login sessions).
+
 Extract **public X (Twitter) tweets, advanced search results, direct replies, user profiles, followers, and followings** in structured JSON and CSV without browser automation or cookie pools—powered by [XFeedAPI](https://xfeedapi.com).
 
 Published on Apify Store under provider **`jqzdev`**.
@@ -47,6 +49,10 @@ npm install
 npm run build
 npm test
 ```
+
+## Migrating from twitterapi.io (HTTP 410)
+
+`api.twitterapi.io` permanently discontinued service on December 19, 2026 (`HTTP 410 Gone`, `service_discontinued`). Use this Actor (`jqzdev/apify-xfeedapi-scraper`) for no-browser Apify dataset exports (`$0.30/1K` tweets or profiles, `$0.15/1K` followers; `$0` on empty results and errors), or call `https://api.xfeedapi.com` directly with a `base_url` swap for lower high-volume PAYG rates (`$0.060`–`$0.080/1K` tweets, `$0.010/1K` batch profiles & followers). Public read-only scope; use Official X API v2 for posting or DMs. Guide: <https://xfeedapi.com/docs/twitterapi-io-migration>.
 
 ## Official Links
 
