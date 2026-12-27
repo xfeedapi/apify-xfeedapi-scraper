@@ -109,7 +109,7 @@
     "fresh": {
       "title": "Bypass Gateway Cache",
       "type": "boolean",
-      "description": "Set true to bypass the short-lived gateway cache for a live upstream pull.",
+      "description": "Set true to bypass the short-lived gateway cache for a live pull.",
       "default": false
     },
     "xfeedapiApiKey": {
